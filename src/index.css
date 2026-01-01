@@ -1,0 +1,266 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Orbitron:wght@700;900&display=swap');
+
+@layer base {
+  :root {
+    --background: 240 20% 4%;
+    --foreground: 45 100% 95%;
+
+    --card: 240 15% 8%;
+    --card-foreground: 45 100% 95%;
+
+    --popover: 240 15% 8%;
+    --popover-foreground: 45 100% 95%;
+
+    --primary: 45 100% 55%;
+    --primary-foreground: 240 20% 4%;
+
+    --secondary: 0 85% 60%;
+    --secondary-foreground: 45 100% 95%;
+
+    --muted: 240 15% 15%;
+    --muted-foreground: 45 30% 70%;
+
+    --accent: 200 100% 60%;
+    --accent-foreground: 240 20% 4%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 240 15% 20%;
+    --input: 240 15% 20%;
+    --ring: 45 100% 55%;
+
+    --radius: 0.5rem;
+
+    /* Custom firework colors */
+    --firework-gold: 45 100% 55%;
+    --firework-red: 0 85% 55%;
+    --firework-blue: 200 100% 60%;
+    --firework-purple: 280 80% 60%;
+    --firework-green: 120 70% 50%;
+    --firework-orange: 30 100% 55%;
+    --firework-pink: 330 80% 65%;
+
+    /* Glow effects */
+    --glow-gold: 0 0 60px hsl(45 100% 55% / 0.8);
+    --glow-text: 0 0 80px hsl(45 100% 55% / 0.6), 0 0 120px hsl(45 100% 55% / 0.4);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground overflow-hidden;
+    font-family: 'Orbitron', sans-serif;
+  }
+}
+
+@layer components {
+  .firework {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    animation: firework-explode 1.5s ease-out forwards;
+  }
+
+  .firework-particle {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    animation: particle-fly 1.2s ease-out forwards;
+  }
+
+  .sparkle {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    background: hsl(var(--primary));
+    border-radius: 50%;
+    animation: sparkle-twinkle 2s ease-in-out infinite;
+  }
+
+  .welcome-text {
+    text-shadow: var(--glow-text);
+    animation: text-glow 2s ease-in-out infinite alternate;
+  }
+
+  .year-text {
+    background: linear-gradient(
+      135deg,
+      hsl(var(--primary)) 0%,
+      hsl(var(--secondary)) 25%,
+      hsl(var(--primary)) 50%,
+      hsl(var(--accent)) 75%,
+      hsl(var(--primary)) 100%
+    );
+    background-size: 400% 400%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: gradient-shift 3s ease infinite, text-float 3s ease-in-out infinite;
+    text-shadow: none;
+    filter: drop-shadow(0 0 30px hsl(var(--primary) / 0.5));
+  }
+}
+
+@layer utilities {
+  @keyframes firework-explode {
+    0% {
+      transform: scale(0);
+      opacity: 1;
+    }
+    50% {
+      transform: scale(1);
+      opacity: 1;
+    }
+    100% {
+      transform: scale(0);
+      opacity: 0;
+    }
+  }
+
+  @keyframes particle-fly {
+    0% {
+      transform: translate(0, 0) scale(1);
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+    }
+  }
+
+  @keyframes sparkle-twinkle {
+    0%, 100% {
+      opacity: 0.3;
+      transform: scale(0.5);
+    }
+    50% {
+      opacity: 1;
+      transform: scale(1.2);
+    }
+  }
+
+  @keyframes text-glow {
+    0% {
+      text-shadow: 0 0 40px hsl(var(--primary) / 0.6), 0 0 80px hsl(var(--primary) / 0.4);
+    }
+    100% {
+      text-shadow: 0 0 80px hsl(var(--primary) / 0.8), 0 0 120px hsl(var(--primary) / 0.6), 0 0 160px hsl(var(--primary) / 0.4);
+    }
+  }
+
+  @keyframes gradient-shift {
+    0% {
+      background-position: 0% 50%;
+    }
+    50% {
+      background-position: 100% 50%;
+    }
+    100% {
+      background-position: 0% 50%;
+    }
+  }
+
+  @keyframes text-float {
+    0%, 100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+
+  @keyframes fade-in-up {
+    0% {
+      opacity: 0;
+      transform: translateY(50px);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes orbit {
+    0% {
+      transform: rotate(0deg) translateX(var(--orbit-radius)) rotate(0deg);
+    }
+    100% {
+      transform: rotate(360deg) translateX(var(--orbit-radius)) rotate(-360deg);
+    }
+  }
+
+  @keyframes orbit-2026 {
+    0% {
+      transform: rotate(0deg) translateX(38vw) rotate(0deg);
+    }
+    100% {
+      transform: rotate(360deg) translateX(38vw) rotate(-360deg);
+    }
+  }
+
+  @keyframes pulse-glow {
+    0%, 100% {
+      transform: scale(1);
+      filter: brightness(1) drop-shadow(0 0 30px hsl(var(--primary) / 0.5));
+    }
+    50% {
+      transform: scale(1.05);
+      filter: brightness(1.1) drop-shadow(0 0 60px hsl(var(--primary) / 0.8));
+    }
+  }
+
+  @keyframes float-photo {
+    0%, 100% {
+      transform: translateY(0) scale(1);
+    }
+    50% {
+      transform: translateY(-20px) scale(1.02);
+    }
+  }
+
+  @keyframes rotate-photo {
+    0% {
+      transform: rotate(-5deg);
+    }
+    50% {
+      transform: rotate(5deg);
+    }
+    100% {
+      transform: rotate(-5deg);
+    }
+  }
+
+  .animate-orbit {
+    animation: orbit 15s linear infinite;
+  }
+
+  .animate-orbit-2026 {
+    animation: orbit-2026 12s linear infinite;
+  }
+
+  .animate-pulse-glow {
+    animation: pulse-glow 3s ease-in-out infinite;
+  }
+
+  .animate-float-photo {
+    animation: float-photo 4s ease-in-out infinite;
+  }
+
+  .animate-rotate-photo {
+    animation: rotate-photo 6s ease-in-out infinite;
+  }
+
+  .animate-fade-in-up {
+    animation: fade-in-up 1s ease-out forwards;
+  }
+}
